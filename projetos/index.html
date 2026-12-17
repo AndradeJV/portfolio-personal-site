@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Todos os projetos | João Andrade</title>
+<meta name="description" content="Projetos de João Andrade em IA aplicada, sistemas e qualidade. Cada um começou com um problema real.">
+<link rel="canonical" href="https://devjoaoandrade.com/projetos">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devjoaoandrade.com/projetos">
+<meta property="og:title" content="Todos os projetos | João Andrade">
+<meta property="og:description" content="Projetos de João Andrade em IA aplicada, sistemas e qualidade. Cada um começou com um problema real.">
+<meta property="og:image" content="https://devjoaoandrade.com/assets/profileimage.jpeg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1820'/%3E%3Cg fill='%238fb4d6'%3E%3Ccircle cx='9' cy='9' r='3'/%3E%3Ccircle cx='16' cy='9' r='3'/%3E%3Ccircle cx='23' cy='9' r='3'/%3E%3Ccircle cx='9' cy='16' r='3'/%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3Ccircle cx='16' cy='23' r='3'/%3E%3Ccircle cx='9' cy='23' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c1820">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var v=JSON.parse(sessionStorage.getItem("troca"));if(v&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.style.setProperty("--chegada",v.cor);document.documentElement.classList.add("chegando")}}catch(e){}</script>
+</head>
+<body>
+<a class="pular" href="#lista"><span class="pt-only">Ir para a lista</span><span class="en-only">Skip to the list</span></a>
+<header class="barra">
+  <a class="nome" href="/">João Andrade</a>
+  <a href="/projetos" aria-current="page"><span class="pt-only">Projetos</span><span class="en-only">Projects</span></a>
+  <a class="some" href="/#trabalho"><span class="pt-only">Como trabalho</span><span class="en-only">How I work</span></a>
+  <a class="some" href="/#sobre"><span class="pt-only">Sobre</span><span class="en-only">About</span></a>
+  <a href="#contato"><span class="pt-only">Contato</span><span class="en-only">Contact</span></a>
+  <button type="button" id="langToggle" aria-label="View in English">EN</button>
+</header>
+<main>
+<section class="capa" data-barra="#ffffff" data-fundo="#0c1820">
+  <h1><span class="pt-only">Todos os projetos</span><span class="en-only">All projects</span></h1>
+  <p><span class="pt-only">Cada um começou com um problema. Os próximos entram aqui assim que ficarem prontos.</span><span class="en-only">Each one started with a problem. The next ones will be added here as soon as they are ready.</span></p>
+  <div class="filtros" role="group" aria-label="Filtrar projetos"><button type="button" data-filtro="todos" aria-pressed="true"><span class="pt-only">Todos</span><span class="en-only">All</span></button><button type="button" data-filtro="ia" aria-pressed="false"><span class="pt-only">Inteligência artificial</span><span class="en-only">Artificial intelligence</span></button><button type="button" data-filtro="sistema" aria-pressed="false"><span class="pt-only">Sistemas e sites</span><span class="en-only">Systems and websites</span></button><button type="button" data-filtro="qualidade" aria-pressed="false"><span class="pt-only">Qualidade</span><span class="en-only">Quality</span></button></div>
+</section>
+<section data-barra="#ffffff" data-fundo="#0c1820" id="lista">
+  <ul class="mural">
+    <li data-tipos="ia qualidade"><a href="/#agente" data-cor="#dfe7ec" style="--fundo:#dfe7ec;--texto:#0c1820">
+      <span class="figura"><img src="/assets/img/pontos-agente.webp" alt="" loading="lazy"></span>
+      <h2><span class="pt-only">Falha que para a operação</span><span class="en-only">Failures that stop the operation</span></h2><p><span class="pt-only">Agente autônomo que acha a causa, escreve o teste e propõe o conserto.</span><span class="en-only">Autonomous agent that finds the cause, writes the test and proposes the fix.</span></p><small><span class="pt-only">LLM, Datadog e GitHub. Código privado.</span><span class="en-only">LLM, Datadog and GitHub. Private code.</span></small>
+    </a></li>
+    <li data-tipos="ia"><a href="/#mcp" data-cor="#1427a6" style="--fundo:#1427a6;--texto:#ffffff">
+      <span class="figura"><img src="/assets/img/pontos-mcp.webp" alt="" loading="lazy"></span>
+      <h2><span class="pt-only">Informação presa em telas</span><span class="en-only">Information trapped in screens</span></h2><p><span class="pt-only">Servidor MCP com 47 ferramentas que aposentou um dashboard inteiro.</span><span class="en-only">MCP server with 47 tools that retired an entire dashboard.</span></p><small><span class="pt-only">MCP, Claude Code e Slack. Código privado.</span><span class="en-only">MCP, Claude Code and Slack. Private code.</span></small>
+    </a></li>
+    <li data-tipos="ia qualidade"><a href="/#copilot" data-cor="#c8befb" style="--fundo:#c8befb;--texto:#1b0f52">
+      <span class="figura"><img src="/assets/img/pontos-copilot.webp" alt="" loading="lazy"></span>
+      <h2><span class="pt-only">Retrabalho por pedido confuso</span><span class="en-only">Rework from unclear requests</span></h2><p><span class="pt-only">Quality Copilot: o mesmo requisito lido por quatro pontos de vista.</span><span class="en-only">Quality Copilot: the same requirement read from four points of view.</span></p><small><span class="pt-only">OpenAI, Next.js e TypeScript. Código aberto.</span><span class="en-only">OpenAI, Next.js and TypeScript. Open source.</span></small>
+    </a></li>
+    <li data-tipos="sistema"><a href="/#smart" data-cor="#22272b" style="--fundo:#22272b;--texto:#ffffff">
+      <span class="figura"><img src="/assets/img/pontos-smart.webp" alt="" loading="lazy"></span>
+      <h2><span class="pt-only">Estoque que ninguém vê</span><span class="en-only">Inventory nobody sees</span></h2><p><span class="pt-only">Smart Multimarcas: site e estoque de uma loja de carros.</span><span class="en-only">Smart Multimarcas: website and inventory for a car dealership.</span></p><small><span class="pt-only">No ar.</span><span class="en-only">Live.</span></small>
+    </a></li>
+    <li data-tipos="sistema ia"><a href="/#jusdrive" data-cor="#e6bd55" style="--fundo:#e6bd55;--texto:#14213d">
+      <span class="figura"><img src="/assets/img/pontos-jusdrive.webp" alt="" loading="lazy"></span>
+      <h2><span class="pt-only">Documento que ninguém acha</span><span class="en-only">Documents nobody can find</span></h2><p><span class="pt-only">JusDrive: os arquivos de cada processo num só lugar, com resumo por IA.</span><span class="en-only">JusDrive: every case’s files in one place, with AI summaries.</span></p><small><span class="pt-only">No ar.</span><span class="en-only">Live.</span></small>
+    </a></li>
+    <li data-tipos="qualidade"><a href="/#qualidade" data-cor="#0b5a41" style="--fundo:#0b5a41;--texto:#ffffff">
+      <span class="figura"><img src="/assets/img/pontos-qualidade.webp" alt="" loading="lazy"></span>
+      <h2><span class="pt-only">Erro que chega ao cliente</span><span class="en-only">Errors that reach the customer</span></h2><p><span class="pt-only">Automação que cortou 60% dos bugs abertos em produção no QuintoAndar.</span><span class="en-only">Automation that cut open production bugs by 60% at QuintoAndar.</span></p><small><span class="pt-only">Maestro, Android e iOS.</span><span class="en-only">Maestro, Android and iOS.</span></small>
+    </a></li>
+  </ul>
+</section>
+</main>
+<footer class="solido contato" id="contato" data-barra="#0c1820" data-fundo="#8fb4d6">
+  <h2><span class="pt-only">O que está travando por aí?</span><span class="en-only">What is stuck on your side?</span></h2>
+  <p class="convite"><span class="pt-only">Pode ser uma vaga, um projeto ou um problema que ninguém assumiu ainda.</span><span class="en-only">It can be a role, a project or a problem nobody has taken on yet.</span></p>
+  <div class="fim"><a class="botao" href="mailto:joaovandrade30@gmail.com"><span class="pt-only">Me conte por e-mail</span><span class="en-only">Tell me by email</span></a><a href="mailto:joaovandrade30@gmail.com">joaovandrade30@gmail.com</a><a href="https://www.linkedin.com/in/joao-andrade-araujo" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/AndradeJV" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script src="/assets/base.js"></script>
+</body>
+</html>

@@ -33,8 +33,6 @@ h1{font-size:clamp(42px,min(6.3vw,12.5vh),112px);line-height:.95;letter-spacing:
 .botao{display:inline-block;background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px}
 .botao.claro{background:#fff;color:var(--tinta)}
 .botao:hover{text-decoration:underline;text-underline-offset:4px}
-.retrato-fixo{position:absolute;right:var(--margem);bottom:0;width:min(44vw,640px)}
-.vivo .retrato-fixo{display:none}
 
 /* indice */
 .indice{position:relative;background:var(--tinta);color:#fff;padding:clamp(80px,13vh,150px) var(--margem)}
@@ -127,9 +125,6 @@ pre{margin:0;font:500 13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,mono
  .abertura .texto{padding-bottom:28px}
  .abertura p{margin-top:14px}.acoes{margin-top:18px}
  h1{font-size:clamp(38px,11.6vw,64px)}
- html:not(.vivo) .abertura{flex-direction:column;align-items:stretch;padding-top:76px}
- html:not(.vivo) .abertura .texto{padding-top:24px}
- .retrato-fixo{position:static;width:calc(100% - 2*var(--margem));height:46vh;object-fit:cover;object-position:50% 20%;margin:0 var(--margem);border-radius:18px}
  .lista a{grid-template-columns:1fr;padding:14px 0}
  .metodo{grid-template-columns:1fr;gap:34px}
  .metodo li{display:grid;grid-template-columns:54px 1fr;column-gap:14px}

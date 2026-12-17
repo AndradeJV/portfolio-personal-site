@@ -112,7 +112,6 @@ pre{margin:0;font:500 13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,mono
 .carreira h3{font-size:20px;font-weight:640;line-height:1.3}
 .carreira span.ano{display:block;font-weight:400;font-size:15px;color:#42545f}
 .carreira p{max-width:42em}
-.sobre .acoes{margin-top:44px}
 .contato{background:var(--ceu);min-height:78vh;display:flex;flex-direction:column;justify-content:space-between;gap:60px}
 .contato h2{font-size:clamp(42px,8vw,132px);line-height:.94;max-width:8.6em}
 .contato .fim{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}

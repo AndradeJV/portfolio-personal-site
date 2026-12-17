@@ -6,7 +6,7 @@ body{margin:0;background:var(--ceu);color:var(--tinta);font:400 17px/1.55 "Mona 
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
 ol,ul{list-style:none}
 a{color:inherit}
-img,svg{display:block;max-width:100%}
+img,svg{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
 .en-only{display:none}

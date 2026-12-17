@@ -1,21 +1,6 @@
 (function(){
 'use strict';
-var raiz=document.documentElement;
-var botao=document.getElementById('langToggle');
-function idioma(en){
-  raiz.classList.toggle('lang-en',en);raiz.lang=en?'en':'pt-BR';
-  botao.textContent=en?'PT':'EN';botao.setAttribute('aria-label',en?'Ver em português':'View in English');
-  try{localStorage.setItem('ja-lang',en?'en':'pt')}catch(e){}
-}
-var salvo=null;try{salvo=localStorage.getItem('ja-lang')}catch(e){}
-idioma(salvo==='en');
-botao.addEventListener('click',function(){idioma(!raiz.classList.contains('lang-en'));if(window.__medir)window.__medir()});
-
-/* cor da barra conforme a seção que passa por baixo dela */
-var secoes=[].slice.call(document.querySelectorAll('[data-barra]')),barra=document.querySelector('.barra');
-function pintarBarra(){for(var i=0;i<secoes.length;i++){var r=secoes[i].getBoundingClientRect();if(r.top<=34&&r.bottom>34){barra.style.setProperty('--barra',secoes[i].dataset.barra);barra.style.backgroundColor=secoes[i].dataset.fundo||'transparent';break}}}
-addEventListener('scroll',pintarBarra,{passive:true});pintarBarra();
-
+var raiz=document.documentElement,pintarBarra=window.__barra||function(){};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var tela=document.getElementById('pontos');
 var gl=tela.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true});
@@ -233,7 +218,7 @@ function volta(ms){
 (function(){
   raiz.classList.add('vivo');medir();alvo=agora=posicao();passos();pintarBarra();
   if(location.hash){var e=document.querySelector(location.hash);if(e){e.scrollIntoView();alvo=agora=posicao()}}
-  requestAnimationFrame(volta);
+  requestAnimationFrame(volta);window.__pronto=1;dispatchEvent(new Event('cena-pronta'));
   /* prepara as próximas figuras aos poucos, sem travar a rolagem */
   var fila=marcos.map(function(k){return k.n});(function prox(){var n=fila.shift();if(!n)return;quadro(n);setTimeout(prox,30)})();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){medir();alvo=posicao()});

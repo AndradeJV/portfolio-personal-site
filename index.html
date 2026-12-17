@@ -24,13 +24,14 @@
 <meta name="theme-color" content="#8fb4d6">
 <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script>try{var v=JSON.parse(sessionStorage.getItem("troca"));if(v&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.style.setProperty("--chegada",v.cor);document.documentElement.classList.add("chegando")}}catch(e){}</script>
 </head>
 <body>
 <a class="pular" href="#projetos"><span class="pt-only">Ir para os projetos</span><span class="en-only">Skip to projects</span></a>
 <canvas id="pontos" aria-hidden="true"></canvas>
 <header class="barra">
   <a class="nome" href="#topo">João Andrade</a>
-  <a href="#projetos"><span class="pt-only">Projetos</span><span class="en-only">Projects</span></a>
+  <a href="/projetos"><span class="pt-only">Projetos</span><span class="en-only">Projects</span></a>
   <a class="some" href="#trabalho"><span class="pt-only">Como trabalho</span><span class="en-only">How I work</span></a>
   <a class="some" href="#sobre"><span class="pt-only">Sobre</span><span class="en-only">About</span></a>
   <a href="#contato"><span class="pt-only">Contato</span><span class="en-only">Contact</span></a>
@@ -54,6 +55,7 @@
     <li><a href="#jusdrive" style="--cor:#e6bd55"><strong><span class="pt-only">Documento que ninguém acha</span><span class="en-only">Documents nobody can find</span></strong><em><span class="pt-only">Cada processo com tudo dentro</span><span class="en-only">Every case with everything inside</span></em></a></li>
     <li><a href="#qualidade" style="--cor:#6fd8ad"><strong><span class="pt-only">Erro que chega ao cliente</span><span class="en-only">Errors that reach the customer</span></strong><em><span class="pt-only">60% menos bugs em produção</span><span class="en-only">60% fewer bugs in production</span></em></a></li>
   </ul>
+  <a class="botao claro mais" href="/projetos"><span class="pt-only">Todos os projetos</span><span class="en-only">All projects</span></a>
 </section>
 <section class="cena" id="agente" data-barra="#0c1820" data-fundo="#dfe7ec" style="--n:4;--fundo:#dfe7ec;--texto:#0c1820">
  <div class="pino">
@@ -222,6 +224,7 @@
   <p class="convite"><span class="pt-only">Pode ser uma vaga, um projeto ou um problema que ninguém assumiu ainda.</span><span class="en-only">It can be a role, a project or a problem nobody has taken on yet.</span></p>
   <div class="fim"><a class="botao" href="mailto:joaovandrade30@gmail.com"><span class="pt-only">Me conte por e-mail</span><span class="en-only">Tell me by email</span></a><a href="mailto:joaovandrade30@gmail.com">joaovandrade30@gmail.com</a><a href="https://www.linkedin.com/in/joao-andrade-araujo" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/AndradeJV" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
+<script src="assets/base.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

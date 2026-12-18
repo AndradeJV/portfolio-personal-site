@@ -96,7 +96,28 @@ function qr(){var n=QR.length,d=[];QR.forEach(function(l,y){for(var x=0;x<n;x++)
   return forma(function(i){var k=i%usa,c=d[k/(lado*lado)|0],s=k%(lado*lado),a=(s%lado+.5)/lado,b=((s/lado|0)+.5)/lado;
     return[-1+(c[0]+a)*m,1-(c[1]+b)*m,0,m/lado*1.28,.05,.11,.22,i<usa?1:0]})}
 
-/* 6. qualidade: 100 falhas, 60 caem, 40 ficam e viram 40 times */
+/* 6. frota: veículos sem paradeiro, a frota ao vivo, o trajeto do dia */
+var VEIC=[[214,130,'#dc2626'],[560,280,'#ea580c'],[904,130,'#ca8a04'],[388,430,'#7c3aed'],[732,580,'#1e3a8a'],[214,580,'#dc2626'],[904,430,'#2563eb'],[560,700,'#65a30d']];
+function ruas(g,cor){g.strokeStyle=cor;g.lineWidth=12;
+  [214,388,560,732,904].forEach(function(x){g.beginPath();g.moveTo(x,40);g.lineTo(x,760);g.stroke()});
+  [130,280,430,580,700].forEach(function(y){g.beginPath();g.moveTo(60,y);g.lineTo(1040,y);g.stroke()});
+  g.lineWidth=22;g.beginPath();g.moveTo(80,740);g.lineTo(1020,70);g.stroke()}
+function frota(fase){return desenho(1100,800,function(g){
+  ruas(g,fase===2?'#ddd5c6':'#cbc2b1');
+  if(fase===2){
+    var rota=[[214,580],[214,430],[388,430],[388,280],[560,280],[732,280],[732,130],[904,130],[904,430],[732,430],[732,580],[560,580],[560,700]];
+    g.strokeStyle='#e4572e';g.lineWidth=20;g.beginPath();rota.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.stroke();
+    [[388,280],[732,130],[904,430],[560,580]].forEach(function(p){g.fillStyle='#d97706';g.beginPath();g.arc(p[0],p[1],38,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(p[0],p[1],15,0,7);g.fill()});
+    g.fillStyle='#16a34a';g.beginPath();g.arc(214,580,30,0,7);g.fill();
+    g.fillStyle='#dc2626';g.beginPath();g.arc(560,700,46,0,7);g.fill();return}
+  VEIC.forEach(function(v,i){
+    var cinza=fase===0,semSinal=fase===1&&i===4;
+    g.fillStyle=cinza?'#5f584b':semSinal?'#9a9384':v[2];g.beginPath();g.arc(v[0],v[1],cinza?32:42,0,7);g.fill();
+    if(semSinal){g.strokeStyle='#d1202c';g.lineWidth=14;g.beginPath();g.arc(v[0],v[1],60,0,7);g.stroke()}
+    else if(!cinza){g.fillStyle='#fff';g.beginPath();g.arc(v[0],v[1],14,0,7);g.fill()}})
+})}
+
+/* 7. qualidade: 100 falhas, 60 caem, 40 ficam e viram 40 times */
 var lugar=[];for(i=0;i<100;i++)lugar.push(i);for(i=99;i>0;i--){j=acaso()*(i+1)|0;x=lugar[i];lugar[i]=lugar[j];lugar[j]=x}
 function disco(R){var a=acaso()*6.2832,r=Math.sqrt(acaso())*R;return[r*Math.cos(a),r*Math.sin(a)]}
 function cem(fase){return forma(function(i){var b=i%100,l=lugar[b],q=disco(.076),gx=-.9+(l%10)*.2,gy=.9-(l/10|0)*.2;
@@ -135,12 +156,13 @@ var QUADROS={
   ler0:[function(){return leitura(0)},'leitura'],ler1:[function(){return leitura(1)},'leitura'],ler2:[function(){return leitura(2)},'leitura'],ler3:[function(){return leitura(3)},'leitura'],
   carro:[umCarro,'carro'],patio:[patio,'patio'],balao:[balao,'balao'],
   soltas:[soltas,'meio'],pasta:[pasta,'meio'],qr:[qr,'meio'],
+  frota0:[function(){return frota(0)},'meio'],frota1:[function(){return frota(1)},'meio'],frota2:[function(){return frota(2)},'meio'],
   cem:[function(){return cem(0)},'meio'],quarenta:[function(){return cem(1)},'meio'],times:[function(){return cem(2)},'times'],
   fim:[function(){return campo('#ffffff',.5)},'campo']
 };
 
 /* celular: meia largura e meia altura de cada figura, para caber no espaço livre acima do texto */
-var MEDIDA={globo:[1.2,1.12],mapa0:[1.8,.82],mapa1:[1.8,.82],mapa2:[1.8,.82],mapa3:[1.8,.82],painel:[1.56,1],esfera:[1.24,1.2],esfera3:[1.24,1.2],ler0:[.7,.95],ler1:[.7,.95],ler2:[.7,.95],ler3:[.7,.95],carro:[2.36,.9],patio:[1.34,1],balao:[1.3,1],soltas:[1.15,1],pasta:[1.02,1],qr:[1,1],cem:[1,1],quarenta:[1,1],times:[1.26,.78]};
+var MEDIDA={globo:[1.2,1.12],mapa0:[1.8,.82],mapa1:[1.8,.82],mapa2:[1.8,.82],mapa3:[1.8,.82],painel:[1.56,1],esfera:[1.24,1.2],esfera3:[1.24,1.2],ler0:[.7,.95],ler1:[.7,.95],ler2:[.7,.95],ler3:[.7,.95],carro:[2.36,.9],patio:[1.34,1],balao:[1.3,1],soltas:[1.15,1],pasta:[1.02,1],qr:[1,1],frota0:[1.38,1],frota1:[1.38,1],frota2:[1.38,1],cem:[1,1],quarenta:[1,1],times:[1.26,.78]};
 function encaixe(k){
   if(largo()||!k.vao)return LUGAR[QUADROS[k.n][1]](W,H);
   var e=MEDIDA[k.n],v=k.vao,base=LUGAR[QUADROS[k.n][1]](W,H);

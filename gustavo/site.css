@@ -1,0 +1,86 @@
+:root{color-scheme:light;--lima:#dbff66;--tinta:#141613;--papel:#f1efea;--margem:max(4.4vw,20px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.marca,.canais b{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;margin:0;text-wrap:balance}
+p{margin:0;max-width:44ch}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+#palco{position:fixed;inset:0;width:100%;height:100%;display:none}
+.pular{position:fixed;left:16px;top:-80px;z-index:9;background:var(--tinta);color:#fff;padding:12px 18px}
+.pular:focus{top:12px}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px var(--margem);transition:color .4s,transform .4s;pointer-events:none}
+header.some:not(:focus-within){transform:translateY(-100%)}
+header a{pointer-events:auto;text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}
+header nav{display:flex;gap:clamp(16px,2.2vw,32px)}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.marca{font-size:18px}
+
+main{position:relative}
+.painel{min-height:100vh;min-height:100svh;padding:96px var(--margem) 56px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.texto{flex:1 1 380px;display:grid;gap:20px;justify-items:start}
+h1{font-size:clamp(46px,7.3vw,132px);line-height:.93;letter-spacing:-.055em}
+.cena h2,.contato h2{font-size:clamp(42px,6.2vw,108px);line-height:.94;letter-spacing:-.05em}
+h3{font-size:clamp(20px,1.7vw,27px);letter-spacing:-.02em;margin-bottom:6px}
+.abertura p,.contato p{font-size:clamp(17px,1.35vw,22px)}
+.passos{display:grid;gap:24px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:none}
+.botao{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:50px;background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;font-size:16px;transition:transform .25s}
+.botao:hover,.seta:hover{transform:scale(1.05)}
+.botao.claro{background:#fff;color:var(--tinta)}
+.seta{width:50px;height:50px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:none;place-items:center;transition:transform .25s}
+.seta svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.legenda{font-weight:600;font-size:18px}
+.fixa{flex:1 1 300px;max-width:min(100%,520px);height:auto}
+.tira{display:flex;overflow-x:auto;gap:12px}.tira img{height:360px;width:auto;flex:none}
+.abertura{background:var(--lima)}
+.cena{background:var(--tinta);color:#fff}
+
+.sobre{background:var(--papel);padding:20vh var(--margem) 24vh}
+.sobre h2{font-size:clamp(34px,5vw,86px);line-height:1.02;letter-spacing:-.045em;max-width:17em}
+.areas{margin-top:22vh;max-width:min(58%,880px);display:grid;gap:44px}
+.areas p{font-size:clamp(18px,1.45vw,23px)}
+.areas ul{list-style:none;margin:0;padding:0;font:700 clamp(25px,3.1vw,52px)/1.08 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.035em}
+.areas li{padding:clamp(16px,2.6vh,30px) 0;border-top:2px solid var(--tinta);transition:padding .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.contato{background:var(--lima);min-height:100vh;min-height:100svh;padding:120px var(--margem) 28px;display:grid;grid-template-rows:1fr auto;gap:60px;align-items:center}
+.contato .texto{max-width:min(100%,860px)}
+.canais{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.canais a{background:var(--tinta);color:#fff;text-decoration:none;padding:20px 26px;border-radius:18px;min-width:min(290px,100%);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.canais a:hover{transform:translateY(-6px) rotate(-1.2deg);background:#fff;color:var(--tinta)}
+.canais span{display:block;font-size:15px}
+.canais b{font-size:23px;letter-spacing:-.02em}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:15px}
+footer a{margin-left:auto}
+
+/* com WebGL: o palco assume as imagens e as cores */
+.gl #palco{display:block}
+.gl .fixa{display:none}
+.gl section{background:none!important}
+.gl .abertura{height:190vh}
+.gl .cena{height:560vh}
+.gl .abertura .painel,.gl .cena .painel{position:sticky;top:0;height:100vh;height:100svh;min-height:0;flex-wrap:nowrap}
+.gl .texto{flex:0 1 46%}
+.gl .abertura .texto{flex-basis:56%}
+.gl .espelho .painel{justify-content:flex-end}
+.gl .espelho .texto{flex-basis:41%}
+.gl .passos>div{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.gl .passos>.on{opacity:1;transform:none}
+.gl .seta{display:grid}
+.gl .social .painel{touch-action:pan-y;cursor:grab}
+.gl .social .painel:active{cursor:grabbing}
+.gl .contato .texto{max-width:50%}
+.gl #fala span{opacity:.16;transition:opacity .4s}.gl #fala span.on{opacity:1}
+.gl .areas li{opacity:.3}
+.gl .areas li.on{opacity:1;padding-left:.6em}
+@media(max-aspect-ratio:19/20){
+  .gl .cena .painel,.gl .abertura .painel{align-items:flex-end;padding-bottom:max(28px,4vh)}
+  .gl .texto,.gl .abertura .texto,.gl .espelho .texto{flex-basis:100%;gap:12px}
+  .gl .contato .texto{max-width:100%}
+  .cena h2{font-size:clamp(36px,10.5vw,72px)}
+  h1{font-size:clamp(42px,12.4vw,96px)}
+  .gl .contato{padding-top:44vh}
+  .areas{max-width:100%;margin-top:14vh}
+  body{font-size:16px}
+}
+@media(max-width:420px){header nav{gap:14px}header a{font-size:15px}.marca{font-size:16px}.botao{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

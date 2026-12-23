@@ -483,7 +483,7 @@
 
   // ---------- eventos ----------
   document.addEventListener("click", (e) => {
-    const alvo = e.target.closest("[data-abrir],[data-fechar],[data-status-para],[data-ver],[data-limpar],[data-atalho],[data-exemplo],[data-ir-andamento],[data-outro],[data-tema]");
+    const alvo = e.target.closest("[data-abrir],[data-fechar],[data-status-para],[data-ver],[data-limpar],[data-atalho],[data-exemplo],[data-ir-andamento],[data-outro],button[data-tema]");
     if (!alvo) return;
     if (alvo.dataset.abrir) { e.preventDefault(); abrir(alvo.dataset.abrir); }
     else if (alvo.hasAttribute("data-fechar")) fechar();
@@ -497,7 +497,7 @@
       form.scrollIntoView({ block: "center" });
       $("textarea", form).focus({ preventScroll: true });
     } else if (alvo.hasAttribute("data-outro")) { ultimo = null; if (location.hash === "#morador") desenhar(); }
-    else if (alvo.hasAttribute("data-tema")) {
+    else if (alvo.matches("button[data-tema]")) {
       const tema = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
       document.documentElement.dataset.tema = tema;
       try { localStorage.setItem("triagem-tema", tema); } catch {}

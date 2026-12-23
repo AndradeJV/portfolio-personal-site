@@ -54,6 +54,7 @@
     <li><a href="#smart" style="--cor:#ff6b6f"><strong><span class="pt-only">Estoque que ninguém vê</span><span class="en-only">Inventory nobody sees</span></strong><em><span class="pt-only">Uma loja de carros com vitrine 24 horas</span><span class="en-only">A car dealership with a 24-hour storefront</span></em></a></li>
     <li><a href="#jusdrive" style="--cor:#e6bd55"><strong><span class="pt-only">Documento que ninguém acha</span><span class="en-only">Documents nobody can find</span></strong><em><span class="pt-only">Cada processo com tudo dentro</span><span class="en-only">Every case with everything inside</span></em></a></li>
     <li><a href="#frota" style="--cor:#ff8a5c"><strong><span class="pt-only">Frota que ninguém sabe onde está</span><span class="en-only">A fleet nobody can locate</span></strong><em><span class="pt-only">Ambulâncias e ônibus ao vivo, pelo celular do motorista</span><span class="en-only">Ambulances and buses live, from the driver’s phone</span></em></a></li>
+    <li><a href="#triagem" style="--cor:#ffb3a7"><strong><span class="pt-only">Urgência perdida na fila</span><span class="en-only">Urgent requests lost in the queue</span></strong><em><span class="pt-only">Triagem de chamados de pós-obra com IA</span><span class="en-only">AI triage for post-construction requests</span></em></a></li>
     <li><a href="#qualidade" style="--cor:#6fd8ad"><strong><span class="pt-only">Erro que chega ao cliente</span><span class="en-only">Errors that reach the customer</span></strong><em><span class="pt-only">60% menos bugs em produção</span><span class="en-only">60% fewer bugs in production</span></em></a></li>
   </ul>
   <a class="botao claro mais" href="/projetos"><span class="pt-only">Todos os projetos</span><span class="en-only">All projects</span></a>
@@ -177,6 +178,25 @@
     <div class="painel vazio" aria-hidden="true"></div>
     <figure class="painel tela"><img src="assets/img/frota-painel.webp" width="1100" height="825" loading="lazy" alt="Painel da central com oito veículos no mapa, contadores de em movimento, parados, sem sinal e fora de turno"></figure>
     <div class="painel baixo"><div class="cab"><span><span class="pt-only">Coleta de Lixo 07 · ontem</span><span class="en-only">Garbage truck 07 · yesterday</span></span><span><span class="pt-only">07:00–16:59</span><span class="en-only">7:00am–4:59pm</span></span></div><div class="linha"><span><span class="pt-only">Distância</span><span class="en-only">Distance</span></span><b><span class="pt-only">264,5 km</span><span class="en-only">164.4 mi</span></b></div><div class="linha"><span><span class="pt-only">Paradas</span><span class="en-only">Stops</span></span><b>15</b></div><div class="linha"><span><span class="pt-only">Consulta registrada na auditoria</span><span class="en-only">Lookup recorded in the audit log</span></span><b class="bem"><span class="pt-only">sim</span><span class="en-only">yes</span></b></div><p class="exemplo"><span class="pt-only">Dados de exemplo.</span><span class="en-only">Sample data.</span></p></div>
+  </div>
+ </div>
+</section>
+<section class="cena centro" id="triagem" data-barra="#ffffff" data-fundo="#7d2116" style="--n:3;--fundo:#7d2116;--texto:#ffffff">
+ <div class="pino">
+  <div class="copia">
+    <h2><span class="pt-only">O urgente não espera a vez na fila</span><span class="en-only">Urgent requests don’t wait in line</span></h2>
+    <ol class="passos">
+      <li class="passo" data-q="triagem0"><h3><span class="pt-only">Cheiro de gás no meio da fila</span><span class="en-only">A gas leak buried in the queue</span></h3><p><span class="pt-only">Na assistência de pós-obra, o urgente chega junto com a tinta descascando. Quem filtra um condomínio pode não ver a emergência do outro.</span><span class="en-only">In post-construction support, urgent requests arrive next to peeling paint. Filter by one building and you can miss another one’s emergency.</span></p></li>
+      <li class="passo" data-q="triagem1"><h3><span class="pt-only">A IA classifica, o código decide</span><span class="en-only">AI classifies, code decides</span></h3><p><span class="pt-only">O Claude sugere categoria, urgência e o que falta perguntar. Regras no código também pegam sinais de perigo sem depender da IA, calculam o prazo e destacam em todas as telas.</span><span class="en-only">Claude suggests category, urgency and what is still missing. Rules in code also catch danger signs without relying on AI, set the deadline and flag it on every screen.</span></p></li>
+      <li class="passo" data-q="triagem2"><h3><span class="pt-only">Cada ação fica registrada</span><span class="en-only">Every action is on record</span></h3><p><span class="pt-only">Uma pessoa aprova, anota o que foi feito, anexa fotos e só conclui com motivo. O histórico não se edita nem se apaga.</span><span class="en-only">A person approves, logs what was done, attaches photos and can only close with a reason. History cannot be edited or deleted.</span></p></li>
+    </ol>
+    <div class="trilho" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="ficha"><span class="pt-only">Protótipo próprio, com dados fictícios. </span><span class="en-only">My own prototype, with fictional data. </span><a href="/projetos/triagem/"><span class="pt-only">Abrir a demonstração</span><span class="en-only">Open the demo</span></a></p>
+  </div>
+  <div class="paineis">
+    <div class="painel vazio" aria-hidden="true"></div>
+    <figure class="painel tela"><img src="assets/img/triagem-painel.webp" width="1100" height="825" loading="lazy" alt="Fila de chamados com a faixa de urgências sem atendimento no topo"></figure>
+    <div class="painel baixo"><div class="cab"><span><span class="pt-only">#0001 · Cheiro de gás</span><span class="en-only">#0001 · Gas smell</span></span><span><span class="pt-only">Bloco A · 51</span><span class="en-only">Block A · 51</span></span></div><div class="linha"><span><span class="pt-only">Urgência definida pelo código</span><span class="en-only">Urgency set by code</span></span><b class="mal"><span class="pt-only">emergência</span><span class="en-only">emergency</span></b></div><div class="linha"><span><span class="pt-only">Prazo para atender</span><span class="en-only">Time to respond</span></span><b><span class="pt-only">2 h</span><span class="en-only">2 h</span></b></div><div class="linha"><span><span class="pt-only">Aprovação</span><span class="en-only">Approval</span></span><b><span class="pt-only">por uma pessoa</span><span class="en-only">by a person</span></b></div><p class="exemplo"><span class="pt-only">Dados de exemplo.</span><span class="en-only">Sample data.</span></p></div>
   </div>
  </div>
 </section>

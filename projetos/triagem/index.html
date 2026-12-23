@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Triagem de chamados de pós-obra (demonstração) | João Andrade</title>
+  <meta name="description" content="Demonstração: o morador descreve o problema, a IA classifica, o código decide emergência, prazo e garantia, e a equipe acompanha cada chamado.">
+  <script>
+    (() => {
+      let salvo; try { salvo = localStorage.getItem("triagem-tema"); } catch {}
+      const escuro = salvo ? salvo === "escuro" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.tema = escuro ? "escuro" : "claro";
+    })();
+  </script>
+  <link rel="stylesheet" href="/projetos/triagem/estilo.css">
+  <style>
+    .faixa-demo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-bottom: .75rem; padding: .45rem .75rem; border: 1px dashed var(--borda); border-radius: var(--raio); background: var(--superficie); font-size: .8rem; }
+    .faixa-demo button { margin-left: auto; }
+    .exemplos { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 .8rem; }
+    .exemplos button { font: inherit; font-size: .78rem; cursor: pointer; border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie-2); color: var(--texto); padding: .25rem .65rem; text-align: left; }
+    .origem-ia { font-size: .75rem; color: var(--suave); }
+    .toast { background: var(--texto); color: var(--fundo); padding: .55rem .8rem; border-radius: var(--raio); font-size: .85rem; }
+    .painel .conteudo > .estreito { max-width: 46rem; }
+  </style>
+</head>
+<body class="morador">
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.55L3 21l1.95-5.6A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+  <symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="14" rx="1.5"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3ZM12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 0 2 1 3 2 3 1.5-2 0-5 1.5-9Z"/></symbol>
+  <symbol id="i-gas" viewBox="0 0 24 24"><path d="M8 6h8M10 3h4v3h-4zM7 9h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM12 12c2 2 2.5 3 2.5 4a2.5 2.5 0 0 1-5 0c0-1 .5-2 2.500-4Z"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.500 7-12 7-12Z"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><path d="M4 21V4h11v17M15 9h5v12M2 21h20M8 8h3M8 12h3M8 16h3"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8ZM10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-6-8-2ZM12 14l8-10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.500 4.500L19 7"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+</svg>
+
+  <header class="topo" data-so="morador">
+    <a href="#morador" class="marca"><svg class="icone" aria-hidden="true"><use href="#i-predio"/></svg><span>Assistência Técnica</span></a>
+    <nav>
+      <a href="#morador" data-outro>Abrir chamado</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#equipe">Equipe</a>
+    </nav>
+    <button type="button" class="botao-icone" data-tema aria-label="Alternar modo claro e escuro"><span class="so-claro"><svg class="icone"><use href="#i-lua"/></svg></span><span class="so-escuro"><svg class="icone"><use href="#i-sol"/></svg></span></button>
+  </header>
+  <aside class="lateral" data-so="painel" hidden>
+    <a href="#equipe" class="marca"><svg class="icone" aria-hidden="true"><use href="#i-predio"/></svg><span>Assistência Técnica</span></a>
+    <nav>
+      <a href="#equipe"><svg class="icone"><use href="#i-lista"/></svg><span>Chamados</span></a>
+      <a href="#condominios"><svg class="icone"><use href="#i-predio"/></svg><span>Condomínios</span></a>
+      <a href="#morador"><svg class="icone"><use href="#i-casa"/></svg><span>Formulário</span></a>
+    </nav>
+    <div class="lateral-fim">
+      <button type="button" class="botao-icone" data-tema aria-label="Alternar modo claro e escuro"><span class="so-claro"><svg class="icone"><use href="#i-lua"/></svg></span><span class="so-escuro"><svg class="icone"><use href="#i-sol"/></svg></span></button>
+    </div>
+  </aside>
+
+  <div data-raiz></div>
+
+  <aside class="gaveta" data-gaveta aria-label="Chamado" hidden>
+    <div class="gaveta-barra"><span data-gaveta-titulo></span><button type="button" class="botao botao-mini botao-contorno" data-fechar>Fechar (Esc)</button></div>
+    <div class="gaveta-corpo" data-gaveta-corpo></div>
+  </aside>
+  <div class="avisos-flutuantes" aria-live="polite"></div>
+  <dialog class="modal" data-confirmar>
+    <form method="dialog">
+      <h2>Aprovar este chamado?</h2>
+      <p>Ele sai da triagem com a categoria e a urgência atuais. Para corrigir antes, abra o chamado.</p>
+      <div class="modal-acoes">
+        <button class="botao botao-contorno" value="nao">Cancelar</button>
+        <button class="botao" value="sim">Aprovar e mover</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript><p>Esta demonstração precisa de JavaScript.</p></noscript>
+  <script src="/projetos/triagem/dados.js"></script>
+  <script src="/projetos/triagem/demo.js"></script>
+</body>
+</html>
